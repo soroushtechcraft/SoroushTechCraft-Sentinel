@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from telegram import ChatPermissions, Update
 from telegram.constants import ChatMemberStatus, ChatType
@@ -27,7 +27,7 @@ async def flood_check(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         await message.delete()
         await context.bot.restrict_chat_member(
             chat.id, user.id, permissions=ChatPermissions(can_send_messages=False),
-            until_date=datetime.now(timezone.utc) + timedelta(minutes=1),
+            until_date=datetime.now(UTC) + timedelta(minutes=1),
         )
         logger.info("Flood protection applied in chat %s", chat.id)
     except TelegramError:
