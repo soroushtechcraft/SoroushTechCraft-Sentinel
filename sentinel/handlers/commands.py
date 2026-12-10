@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from telegram import ChatPermissions, Update
 from telegram.constants import ChatMemberStatus, ChatType
@@ -91,7 +91,9 @@ async def setrules(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
     text = " ".join(context.args).strip()
     if not text or len(text) > 3500:
-        await update.effective_message.reply_text("Usage: /setrules Your group rules (max 3500 chars).")
+        await update.effective_message.reply_text(
+            "Usage: /setrules Your group rules (max 3500 chars)."
+        )
         return
     chat = update.effective_chat
     await db(context).ensure_group(chat.id, chat.title or "")
@@ -148,13 +150,15 @@ async def mute(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await context.bot.restrict_chat_member(
             update.effective_chat.id, user_id,
             permissions=ChatPermissions(can_send_messages=False),
-            until_date=datetime.now(timezone.utc) + period,
+            until_date=datetime.now(UTC) + period,
         )
     except ValueError as exc:
         await update.effective_message.reply_text(str(exc))
         return
     except TelegramError:
-        await update.effective_message.reply_text("Telegram rejected the mute. Check bot permissions.")
+        await update.effective_message.reply_text(
+            "Telegram rejected the mute. Check bot permissions."
+        )
         return
     await log(context, update.effective_chat.id, update.effective_user.id, user_id, "mute")
     await update.effective_message.reply_text(f"{name} muted for {period}.")
@@ -176,7 +180,9 @@ async def unmute(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.effective_message.reply_text(str(exc))
         return
     except TelegramError:
-        await update.effective_message.reply_text("Telegram rejected the unmute. Check bot permissions.")
+        await update.effective_message.reply_text(
+            "Telegram rejected the unmute. Check bot permissions."
+        )
         return
     await log(context, update.effective_chat.id, update.effective_user.id, user_id, "unmute")
     await update.effective_message.reply_text(f"{name} can send messages again.")
@@ -192,7 +198,9 @@ async def ban(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.effective_message.reply_text(str(exc))
         return
     except TelegramError:
-        await update.effective_message.reply_text("Telegram rejected the ban. Check bot permissions.")
+        await update.effective_message.reply_text(
+            "Telegram rejected the ban. Check bot permissions."
+        )
         return
     await log(context, update.effective_chat.id, update.effective_user.id, user_id, "ban")
     await update.effective_message.reply_text(f"{name} banned.")
