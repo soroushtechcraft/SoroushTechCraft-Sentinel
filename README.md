@@ -1,57 +1,43 @@
 # SoroushTechCraft Sentinel
 
-Extensible Telegram group management and protection bot built with Python.
+Extensible Python bot for Telegram group management and protection.
 
 [فارسی](README.fa.md) | [English](README.md) | [Русский](README.ru.md)
 
-> Status: MVP foundation. Current scope: Telegram polling, administrator-only moderation commands, SQLite persistence, warning tracking, audit logging, basic flood protection, Docker and CI. AI, dashboard, CAPTCHA, distributed workers and plugin SDK are roadmap items, not implemented yet.
+**[📚 English Wiki](docs/wiki/Home.md)** · [ویکی فارسی](docs/wiki/Home-fa.md) · [Русская Wiki](docs/wiki/Home-ru.md)
+
+## Status
+The current MVP includes Telegram polling, permission-checked moderation commands, SQLite, warnings, audit events, a basic flood detector, Docker and CI. AI, CAPTCHA, dashboard, plugins and advanced automation remain roadmap items and are not implemented in the runnable release yet.
 
 ## Quick start
-1. Create a bot with @BotFather.
-2. Add it to your group and grant only the Telegram permissions required by enabled features.
-3. Install Python 3.11+:
+Create a bot with @BotFather, install Python 3.11+, then:
 
-~~~bash
+```bash
 git clone https://github.com/soroushtechcraft/SoroushTechCraft-Sentinel.git
 cd SoroushTechCraft-Sentinel
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
-~~~
+```
 
-Set TELEGRAM_BOT_TOKEN in .env and run: python -m sentinel
+Set `TELEGRAM_BOT_TOKEN` in `.env` and run `python -m sentinel`.
 
-Windows PowerShell: use .venv\Scripts\Activate.ps1 and Copy-Item .env.example .env.
+See the [English Wiki](docs/wiki/Home.md) for Windows, Docker, commands, configuration, operations and security guidance.
 
 ## Commands
-- /start, /help — help
-- /setup, /status — initialize and inspect group settings (admins)
-- /warn, /unwarn — reply to a member
-- /mute [10m], /unmute — reply to a member
-- /ban — reply to a member; /unban USER_ID
-- /rules, /setrules TEXT
-- /purge [count] — reply to a message; maximum 100 messages
+`/setup`, `/status`, `/rules`, `/setrules`, `/warn`, `/unwarn`, `/mute`, `/unmute`, `/ban`, `/unban`, `/purge`.
 
-Moderation commands require a replied-to target. Admins, the group owner, the bot itself and the command sender cannot be targeted. Telegram bot permissions still apply.
+Targeted moderation commands must be sent as replies to the target member's message. Telegram bot permissions still apply.
 
 ## Development
-~~~bash
+```bash
 pip install -e ".[dev]"
 ruff check .
 pytest
 docker compose up --build -d
-~~~
+```
 
-See docs/ARCHITECTURE.md, docs/SECURITY.md and docs/ROADMAP.md.
-
-## Roadmap
-- [x] Core bot, SQLite, moderation, audit log and flood guard
-- [ ] Welcome messages, link policy, newcomer verification
-- [ ] Configurable rules and scheduled announcements
-- [ ] Analytics and admin reports
-- [ ] Opt-in AI assistance with human review
-- [ ] FastAPI dashboard and multi-group control plane
-- [ ] Plugin SDK, PostgreSQL and Redis
+Documentation: [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 MIT License.
