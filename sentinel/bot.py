@@ -12,7 +12,9 @@ from sentinel.services.flood import FloodGuard
 from sentinel.storage.database import Database
 
 
-def build_application(token: str, db: Database, flood_limit: int, flood_window: float) -> Application:
+def build_application(
+    token: str, db: Database, flood_limit: int, flood_window: float
+) -> Application:
     app = Application.builder().token(token).build()
     app.bot_data["db"] = db
     app.bot_data["flood_guard"] = FloodGuard(flood_limit, flood_window)
