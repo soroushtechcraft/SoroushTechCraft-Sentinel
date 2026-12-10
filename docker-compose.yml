@@ -1,0 +1,11 @@
+services:
+  sentinel:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SENTINEL_DB_PATH: /app/data/sentinel.db
+    volumes:
+      - sentinel_data:/app/data
+volumes:
+  sentinel_data:
