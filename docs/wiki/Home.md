@@ -2,7 +2,7 @@
 
 [English](Home) · [فارسی](Home-fa) · [Русский](Home-ru)
 
-Welcome to the user and developer handbook for Sentinel, an extensible Python-based Telegram group management project.
+This wiki explains how to install, configure, operate, and extend Sentinel. It also records which features are already available and which are still planned.
 
 ## Documentation
 - [Installation, configuration and commands](Operations)
