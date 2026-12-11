@@ -1,6 +1,6 @@
 # SoroushTechCraft Sentinel
 
-Расширяемый Python-бот для управления и защиты групп Telegram.
+Sentinel — Python-бот для управления группами Telegram. В нём собраны основные инструменты модерации, работы с правилами группы и базовой защиты от потока сообщений.
 
 [فارسی](README.fa.md) | [English](README.md) | [Русский](README.ru.md)
 
